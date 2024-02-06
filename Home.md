@@ -30,7 +30,7 @@ git clone https://github.com/kovavo/snakestaph/
 chmod +x ~/snakestaph/snakestaph.py
 ```
 
-## Download datasets****
+## Download datasets
 Download some example sequence data form [illumina](https://www.ebi.ac.uk/ena/browser/view/SRR17883359) and [nanopore](https://www.ebi.ac.uk/ena/browser/view/SRR17883358):
 ```
 #Illumina paired end
@@ -72,8 +72,8 @@ The sequence reads need to be checked beforehead to ensure their quality.The fir
 conda activate snakemake
 ~/snakestaph/snakestaph.py quality -i reads.csv -o snakestaph_output
 ```
-Then check the fastqc and nanostat files located at the  snakestaph_output/reads/qc/
-<p align="center"><img src="images/Fastqc_output.png" alt="Fastqc quality control" width="70%"></p>
+Then check the fastqc and nanostat files located at the  snakestaph_output/reads/qc/ <br>
+![Fastqc quality control](https://github.com/kovavo/snakestaph/blob/main/images/Fastqc_output.png)<br>
 The quality seems okay. We can assemble the contigs and as input we use the same read.csv file. 
 ```
 ~/snakestaph/snakestaph.py assembly -i reads.csv -o snakestaph_output
@@ -88,7 +88,7 @@ For annotation of assembled contigs:
 ~/snakestaph/snakestaph.py annotation -i contigs.csv -o snakestaph_output
 ```
 The main output is merged genbank file located in /annotation/gb/ You can visualize the annotated regions  with your favorite genome browser.
-<p align="center"><img src="images/Ugene_output.png" alt="Ugene genome visualization" width="90%"></p>
+![Ugene genome visualization](https://github.com/kovavo/snakestaph/blob/main/images/Ugene_output.png)
 
 You can also use the output of any other program and convert it to gff. and paste it into the directory in this pattern /annotation/special/{strain}.{program}.gff and rerun the annotation command to add it to the merged genbank.
 
