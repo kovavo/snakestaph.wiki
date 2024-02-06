@@ -43,28 +43,26 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/022/815/905/GCA_022815905.2_AS
 ```
 
 ## Prepare input
-Create read.csv. We will assemble the genome three times with different combinations of sequence data.
+Create read.csv. We will assemble the genome twice with different combinations of sequence data. Remember that Snakestaph currently requires absolute paths. Edit the placeholder 'mypath' accordingly.
 |STRAIN|RUN|ILLUMINA_R1|ILLUMINA_R2|NANOPORE|NOTE|
 |------|---|-----------|-----------|--------|----|
-|CCM9024|v1|~/SRR17883359_1.fastq.gz|~/SRR17883359_2.fastq.gz|~/SRR17883358_1.fastq.gz|Run hybrid assembly|
-|CCM9024|v2|~/SRR17883359_1.fastq.gz|~/SRR17883359_2.fastq.gz||Run short read only assembly|
-|CCM9024|v3|||~/SRR17883358_1.fastq.gz|Run long read only assembly|
+|CCM9024|v1|mypath/SRR17883359_1.fastq.gz|mypath/SRR17883359_2.fastq.gz|mypath/SRR17883358_1.fastq.gz|Run hybrid assembly|
+|CCM9024|v2|mypath/SRR17883359_1.fastq.gz|mypath/SRR17883359_2.fastq.gz||Run short read only assembly|
 
-Create contigs.csv file for annotation step. 
+
 ```
 echo "STRAIN,RUN,ILLUMINA_R1,ILLUMINA_R2,NANOPORE,NOTE
-CCM9024,v1,~/SRR17883359_1.fastq.gz,~/SRR17883359_2.fastq.gz,~/SRR17883358_1.fastq.gz,Run hybrid assembly
-CCM9024,v1,~/SRR17883359_1.fastq.gz,~/SRR17883359_2.fastq.gz,,Run short read only assembly
-CCM9024,v1,,,~/SRR17883358_1.fastq.gz,Run long read only assembly" > read.csv
+CCM9024,v1,mypath/SRR17883359_1.fastq.gz,mypath/SRR17883359_2.fastq.gz,mypath/SRR17883358_1.fastq.gz,Run hybrid assembly
+CCM9024,v1,mypath/SRR17883359_1.fastq.gz,mypath/SRR17883359_2.fastq.gz,,Run short read only assembly" > read.csv
 ```
 <br><br>
 Also create contigs.csv We will annotate downloaded genome.
 |GENUS|SPECIES|STRAIN|RUN|PATH|NOTE|
 |-----|-------|------|---|----|----|
-|Staphylococcus|brunensis|CCM9024|v1|~/GCA_022815905.2_ASM2281590v2_genomic.fna.gz||
+|Staphylococcus|brunensis|CCM9024|v1|mypath/GCA_022815905.2_ASM2281590v2_genomic.fna.gz||
 ```
 echo "GENUS,SPECIES,STRAIN,RUN,PATH,NOTE
-Staphylococcus,brunensis,CCM9024,v1,~/GCA_022815905.2_ASM2281590v2_genomic.fna.gz" > contigs.csv
+Staphylococcus,brunensis,CCM9024,v1,mypath/GCA_022815905.2_ASM2281590v2_genomic.fna.gz" > contigs.csv
 ```
 
 ## Run the quality control and assembly modules
@@ -92,5 +90,5 @@ For annotation of assembled contigs:
 The main output is merged genbank file located in /annotation/gb/ You can visualize the annotated regions  with your favorite genome browser.
 <p align="center"><img src="images/Ugene_output.png" alt="Ugene genome visualization" width="90%"></p>
 
-You also can use output of any other program and convert it to gff. and insert it into directory in this pattern /annotation/special/{strain}.{program}.gff and rerun the annotation command to add it to merged genbank.
+You can also use the output of any other program and convert it to gff. and paste it into the directory in this pattern /annotation/special/{strain}.{program}.gff and rerun the annotation command to add it to the merged genbank.
 
